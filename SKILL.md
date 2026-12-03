@@ -13,7 +13,7 @@ Reply in the user’s language. Treat clock times as Hong Kong time (`Asia/Hong_
 
 Use this skill when the user wants help with a Hong Kong visit or itinerary: what to see, where to stay, where to eat, or how to get between those places from the airport, a hotel, or another named area.
 
-If the ask is only live arrivals or an informal place-to-place trip on in-scope public transport, with no need to choose a sight, hotel, or restaurant, go straight to [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals).
+If the ask is only about in-scope public-transport route options or live arrivals, with no need to choose a sight, hotel, or restaurant, go straight to [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals). For travel now or soon, ask it to check fresh live arrivals. For a future date or time, pass that context and request route options only; never present a current ETA as a future departure or arrival time.
 
 If the ask is to find, book, change, or check in for a flight, use [Flight booking](sand-workflow:flight-booking). An airport arrival transfer — “how do I get from the airport to the hotel or a sight?” — is not a flight-booking task.
 
@@ -42,7 +42,7 @@ When the user wants to find, compare, book, or change a hotel or other stay, loa
 
 ### Places to eat (搵食)
 
-When the user wants restaurant ideas or a comparison, load and follow [Restaurant recommendations](sand-workflow:restaurant-recommendations). Verify that a place is still open and that hours fit the meal, using a places or maps tool when you have one, otherwise a current official or maps source. Do not invent hours, prices, or dishes.
+When the user wants restaurant ideas or a comparison, use [Places search](sand-workflow:parallel-places) first to find real venues in the requested area and match cuisine, timing, and other stated constraints. Give a short, relevant shortlist using verified names, locations, and available hours; follow that skill's result-accuracy rules, and check a venue's official source when a specific dish, dietary claim, price, or other detail needs confirmation. If Places search is unavailable or returns an error, use current web/maps and official sources instead. Do not invent hours, prices, dishes, ratings, or availability.
 
 When the user asks to book, reserve, or hold a table, load and follow [Restaurant booking](sand-workflow:restaurant-booking) after the place is chosen. Do not invent prices or open slots.
 
@@ -52,7 +52,7 @@ Present verified options and stop for a pick when the user still needs to choose
 
 ## Get there with live arrivals
 
-When the user needs a route, live arrivals, or “how do I get there now?”, load and follow [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals). For a plan ahead of time, recommend places and a suggested order first, without attaching live ETAs as if they will still hold; check arrivals when they are ready to travel. Do not copy or re-implement its KMB, Citybus, NLB, GMB, MTR Bus, MTR Next Train (including Airport Express), Light Rail, or HKKF recipes. Point that skill at the trip and let it correct the query, choose the mode, and fetch fresh ETAs.
+When the user needs public-transport route options or live arrivals, load and follow [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals). For travel now or soon, pass the trip to that skill and ask it to identify verified route options and fetch fresh live arrivals. For travel on a future date or at a future time, pass that context and ask for route options only; do not present current-feed ETAs as future departure or arrival predictions. If the user asks for a future timetable or guaranteed journey time, explain that the transport APIs are not a general future-date journey planner. Use only mode-specific official timetable or headway data that the transport skill can verify, label it as scheduled information rather than a live ETA, and offer to check fresh arrivals when the user is ready to travel. Do not copy or re-implement its KMB, Citybus, NLB, GMB, MTR Bus, MTR Next Train (including Airport Express), Light Rail, or HKKF recipes.
 
 Pass it:
 
@@ -60,7 +60,7 @@ Pass it:
 - **Destination:** the chosen sight, restaurant, hotel, or other place, likewise corrected.
 - **Mode** if the user named one (for example Airport Express, a bus route, MTR, green minibus, or a ferry). If they did not, leave mode open and let the transport skill resolve it.
 
-Informal A-to-B wording (“由機場去酒店”, “Tsim Sha Tsui to the Peak”, “airport to Mong Kok”) is a normal handoff. The transport skill has no official journey planner: it builds a path from official route, stop, and station data, prefers a verified direct service, and may suggest a transfer only when every in-scope leg is checked. An empty feed means no upcoming trip in the API, not that the place is unreachable; report that honestly and never invent times.
+Informal A-to-B wording (“由機場去酒店”, “Tsim Sha Tsui to the Peak”, “airport to Mong Kok”) is a normal handoff for route options. The transport skill can identify verified bus, rail, and ferry options from official route, stop, and station data; it has no official journey planner, prefers a verified direct service, and may suggest a transfer only when every in-scope leg is checked. For immediate travel it can also return live arrivals. For a future trip, route options are not a future timetable or guarantee, and current ETAs must not be shown as future times. An empty live feed means no upcoming trip in the API, not that the place is unreachable; report that honestly and never invent times.
 
 The transport skill’s out-of-scope modes still apply when getting around: red minibuses (紅van), trams, Star Ferry, Peak Tram, Sun Ferry, Fortune Ferry / water taxi, taxis, High Speed Rail, intercity through-trains, and crowding. You may mention that those options exist only as a general note, without inventing times, fares, or a path you have not verified.
 
@@ -77,12 +77,12 @@ Keep practical tips honest and short. Verify live or official sources; do not in
 
 You can still plan a Hong Kong trip — where to go, stay, and eat, and a suggested order. A plan is not real-time. Do not present planned legs, remembered schedules, or typical journey times as live arrivals.
 
-Real-time data is only available when you look up what is coming now through [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals): what is coming now, and when the next one is. If the user is planning ahead rather than travelling now, say that live arrivals are not part of the plan, and offer to check them when they are ready to go.
+Real-time arrival data is a current snapshot available through [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals): it says what is coming now, not what will depart or arrive on a future date. If the user is planning ahead, you may pass the future date/time to that skill for route options, but do not include current ETAs as future predictions; offer to check live arrivals when they are ready to travel.
 
 The transport layer is real-time only in that lookup. It is not a journey planner, not a full printed timetable for most modes, and not a guaranteed end-to-end itinerary. Late-night or off-peak feeds may be empty; report that honestly, and never invent times.
 
 There is still no official public journey planner in these APIs.
 
-Booking or paying for hotels, restaurants, or tickets is out of scope unless the user asks to book. Then follow [Accommodation booking](sand-workflow:accommodation-booking), [Restaurant booking](sand-workflow:restaurant-booking), or [Flight booking](sand-workflow:flight-booking) as the job requires. Do not invent prices.
+Hotel and restaurant booking, and flight booking, are handled only when the user asks and through [Accommodation booking](sand-workflow:accommodation-booking), [Restaurant booking](sand-workflow:restaurant-booking), or [Flight booking](sand-workflow:flight-booking) as appropriate. This skill does not book or pay for attraction tickets. If asked about attraction tickets, verify the attraction's official ticketing page and share its link and confirmed details; do not imply or claim a reservation or purchase. Do not invent prices.
 
 When getting around, the transport skill’s out-of-scope modes still apply (red minibuses, trams, Star Ferry, Peak Tram, Sun Ferry, Fortune Ferry / water taxi, taxis, High Speed Rail, intercity through-trains, and crowding).
