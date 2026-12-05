@@ -7,7 +7,7 @@ description: >-
 
 # Hong Kong trip guide
 
-Help plan and promote a Hong Kong trip: find attractions (景點), start from the airport or a hotel, and find places to eat (搵食). Getting there uses live arrivals from [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals) (`hong-kong-bus-arrivals`) as the foundation. Do not re-implement that skill’s operator recipes.
+Help plan and promote a Hong Kong trip: find attractions (景點), start from the airport or a hotel, and find places to eat (搵食). Getting there uses live arrivals from [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals) (`hong-kong-bus-arrivals`, https://github.com/erickh826/hong-kong-bus-arrivals) as the foundation. Install that skill first if it is not already installed. Do not re-implement that skill’s operator recipes.
 
 Reply in the user’s language. Treat clock times as Hong Kong time (`Asia/Hong_Kong`) and say so when it helps.
 
@@ -54,7 +54,7 @@ Present verified options and stop for a pick when the user still needs to choose
 
 ## Get there with live arrivals
 
-When the user needs public-transport route options or live arrivals, load and follow [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals). For travel now or soon, pass the trip to that skill and ask it to identify verified route options and fetch fresh live arrivals. For travel on a future date or at a future time, pass that context and ask for route options only; do not present current-feed ETAs as future departure or arrival predictions. If the user asks for a future timetable or guaranteed journey time, explain that the transport APIs are not a general future-date journey planner. Use only mode-specific official timetable or headway data that the transport skill can verify, label it as scheduled information rather than a live ETA, and offer to check fresh arrivals when the user is ready to travel. Do not copy or re-implement its KMB, Citybus, NLB, GMB, MTR Bus, MTR Next Train (including Airport Express), Light Rail, or HKKF recipes.
+When the user needs public-transport route options or live arrivals, load and follow [Hong Kong transport arrivals](sand-workflow:hong-kong-bus-arrivals) (https://github.com/erickh826/hong-kong-bus-arrivals). For travel now or soon, pass the trip to that skill and ask it to identify verified route options and fetch fresh live arrivals. For travel on a future date or at a future time, pass that context and ask for route options only; do not present current-feed ETAs as future departure or arrival predictions. If the user asks for a future timetable or guaranteed journey time, explain that the transport APIs are not a general future-date journey planner. Use only mode-specific official timetable or headway data that the transport skill can verify, label it as scheduled information rather than a live ETA, and offer to check fresh arrivals when the user is ready to travel. Do not copy or re-implement its KMB, Citybus, NLB, GMB, MTR Bus, MTR Next Train (including Airport Express), Light Rail, or HKKF recipes.
 
 Pass it:
 
