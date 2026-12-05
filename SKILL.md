@@ -1,6 +1,8 @@
 ---
 name: Hong Kong trip guide
-description: Use this when planning or promoting a Hong Kong trip: finding attractions (景點), starting from the airport or a hotel, finding places to eat (搵食), or combining those with how to get there now.
+description: >-
+  Use this when planning or promoting a Hong Kong trip: finding attractions (景點), starting from the airport or a hotel, finding places to eat (搵食),
+  or combining those with how to get there now.
 ---
 
 # Hong Kong trip guide
